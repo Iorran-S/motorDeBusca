@@ -1,0 +1,9 @@
+{% extends 'buscador/base.html' %}
+{% block content %}
+  <form method="get" action="{% url 'buscar_produtos' %}" class="mb-4" role="search" aria-label="Busca de produtos">
+    <label for="campo-busca" class="form-label fs-4">Buscar produto:</label>
+    <input type="text" id="campo-busca" name="q" class="form-control form-control-lg" placeholder="Digite o nome do produto" aria-describedby="ajuda-busca">
+    <div id="ajuda-busca" class="form-text">Ex: cadeira de rodas, telefone com teclas grandes...</div>
+    <button type="submit" class="btn btn-primary btn-lg mt-3">Buscar</button>
+  </form>
+{% endblock %}

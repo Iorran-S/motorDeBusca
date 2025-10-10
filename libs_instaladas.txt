@@ -1,0 +1,15 @@
+#API
+django
+
+#POSTGRESQL
+psycopg2
+Psycopg2-binary
+
+#CONFIG GITINORE    
+python-decouple
+source .venv/Scripts/activate
+
+pip install django python-decouple psycopg2 Psycopg2-binary
+
+#VIDEOS DE SUPORTE
+https://www.youtube.com/watch?v=7oWH2brk1U4

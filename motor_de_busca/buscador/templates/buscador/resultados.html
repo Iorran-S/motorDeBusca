@@ -1,0 +1,29 @@
+{% extends 'buscador/base.html' %}
+{% block content %}
+  <h2 class="mb-4">Resultados da busca</h2>
+
+  {% if resultados %}
+    <div class="row">
+      {% for produto in resultados %}
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card h-100 border-dark">
+            {% if produto.imagem %}
+              <img src="{{ produto.imagem.url }}" class="card-img-top" alt="Imagem de {{ produto.nome }}">
+            {% endif %}
+            <div class="card-body">
+              <h5 class="card-title fs-4">{{ produto.nome }}</h5>
+              <p class="card-text">{{ produto.descricao|truncatewords:20 }}</p>
+              <p class="fw-bold">Preço: R$ {{ produto.preco }}</p>
+              <p class="text-muted">Categoria: {{ produto.categoria }}</p>
+              {% if produto.acessivel_para_idosos %}
+                <span class="badge bg-success">Acessível para idosos</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="fs-5">Nenhum produto encontrado com esse termo.</p>
+  {% endif %}
+{% endblock %}
